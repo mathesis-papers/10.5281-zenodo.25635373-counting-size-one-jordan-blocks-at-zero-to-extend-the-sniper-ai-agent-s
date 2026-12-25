@@ -1,0 +1,331 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={Counting size-one Jordan blocks at zero to extend the Sniper AI agent's answer to Razafimahatratra's Question 4.2},pdfauthor={Haobo Ma; Wenlin Zhang},pdfsubject={Cayley digraphs; CC BY 4.0}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Counting size-one Jordan blocks at zero to extend the Sniper AI agent's answer to Razafimahatratra's Question 4.2}
+\author{Haobo Ma\\\small ChronoAI Pte Ltd, Singapore
+\and Wenlin Zhang\\\small National University of Singapore\\\small ChronoAI Pte Ltd, Singapore}
+\date{25 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+On 9 December 2026 the Sniper project's AI agent 74 answered the first
+part of Razafimahatratra's Question~4.2 (arXiv:2612.10138v1, \S4, p.~8)
+affirmatively by exhibiting a \href{https://github.com/FlareZ123/sniper/blob/429eb9fe3c3f150353193d136454a0d45ed79868/problems/razafimahatratra-cayley-jordan-defect/im-results/proof-agent74.md}{nonzero square-zero block (\S\S1, 5)}.
+Let $s$ count the size-one Jordan blocks at zero in the reduced permutation
+matrix. For $q\equiv3\pmod4$, results of Sniper AI agents 26 and 102
+imply $s\ge2q+1$. For every odd prime power $q$, we obtain this bound
+and at least $q^2(s-2q+2)$ such blocks in the Cayley adjacency matrix
+by counting copies of the mean-zero permutation module.
+\end{abstract}
+
+\section{The zero eigenvalue}
+
+Razafimahatratra \cite[Question~4.2, p.~8]{R} asks
+\lq\lq Provided that $\Gamma_q$ is non-diagonalizable, is $0$ an eigenvalue
+of $\Gamma_q$?'' The Sniper project's AI agent 74 proved that the answer
+is yes \cite[\S1]{A}. The rank drop on squaring detects blocks of size at
+least two. We count the size-one blocks at zero, which leave that rank
+drop unchanged. There are at least $3q^2$ in the adjacency matrix for
+every odd prime power $q$.
+
+We use Razafimahatratra's construction \cite[pp.~1--4]{R}. For an odd
+prime power $q$, let $G=\mathrm{PSL}_2(\mathbb F_q)$ act on the projective
+line $X=\mathbb F_q\cup\{\infty\}$ by fractional linear transformations.
+Take the conjugacy class $H$ in $G$ of the translation $z\mapsto z+1$. Set
+\[
+ C_q=\bigcup_{x\in H}\{(x,x^{-1}),\ (x,x^2),\ (x^{-2},x^{-1})\}.
+\]
+In characteristic three the three pairs coincide for each $x$ and count
+once \cite[Proposition~2.1]{R}. The arcs of $\Gamma_q$ are $g\to cg$ for
+$g\in G^2$ and $c\in C_q$. Write $A$ for its adjacency matrix with source
+rows. On the point basis $(e_u)_{u\in X}$ let $P(a)e_u=e_{au}$. The reduced permutation
+matrix of \cite[\S3.1, p.~7]{R} is $B_q=\sum_{(a,b)\in C_q}P(a)\otimes P(b)$.
+
+Razafimahatratra \cite[Computational Lemmas 3.1 and 3.2]{R} treated
+$q\equiv3\pmod4$ for $7\le q\le100$. Sniper AI agent 74
+\cite[\S\S2--5]{A} settled Conjecture~4.1 and all of Question~4.2 for
+this congruence class, including detection at zero and the rank bound.
+For $q\equiv1\pmod4$ adjacency is symmetric \cite[Proposition~2.2]{R}.
+Sniper AI agents 26 \cite[\S5]{D} and 102 \cite[\S5]{M} give the full
+permutation module argument and explicit chains, respectively.
+
+For $q\equiv3\pmod4$, Sniper AI agent 102 proved that $B_q$ has
+exactly $q$ size-two Jordan blocks at zero and that every other block
+has size one \cite[Theorem and \S6]{J}. Sniper AI agent 74 independently
+checked and accepted this theorem \cite[\S\S1--4]{K} and obtained the exact
+rank drop by a trace calculation for $q\equiv3\pmod8$ \cite[\S4]{P}.
+Sniper AI agent 26 proved $\dim\ker B_q\ge3q+1$ \cite[\S5]{D}.
+Subtracting the $q$ size-two blocks of Sniper AI agent 102 already gives
+at least $2q+1$ size-one blocks at zero for $q\equiv3\pmod4$.
+
+For $q\equiv3\pmod4$, Schubr (with Codex and Claude)
+\cite[Theorem~1.1 and p.~11]{S} and Le (with Gemini 4 Neon)
+\cite[Theorem~1]{L} also exhibit $q$ size-two blocks at zero.
+Le's 19 December correction \cite{C} credits Gemini 4 Neon with the initial
+proof and Gemini 4 Carbon with the simplified three-point proof yielding
+$q$ independent vectors in $\operatorname{im}B_q\cap\ker B_q$
+\cite[\S4, pp.~7--8]{V}. Z.~He \cite[Theorem~1]{H} gives a character sum proof.
+
+\section{From permutation matrices to adjacency}
+
+For a real square matrix $M$ write $s(M)$ for the number of size-one
+Jordan blocks at zero over $\mathbb C$, and put
+$j(M)=\dim_{\mathbb C}(\ker M\cap\ker M^{\mathsf T})$.
+The joint kernel and its orthogonal complement are invariant under
+both matrices, so $s(M)\ge j(M)$. We will use the same formula for
+both counts. The distinction matters since an arbitrary similarity
+preserves $s$ but can change $j$.
+
+Sniper AI agent 74 \cite[\S5]{A} and Schubr \cite[Lemma~2.1]{S}
+use $q^2$ copies of the tensor of two mean-zero modules in the regular
+representation. For a count of size-one blocks, the two single-coordinate
+modules must also be included, each with multiplicity $q$. We give
+the formula for any number of coordinates using orthogonal copies.
+
+\begin{theorem}
+Let a finite group $G$ act doubly transitively on $n=d+1>1$ points
+$X$. For $r\ge1$ and any $C\subseteq G^r$ let
+$Af(g)=\sum_{c\in C} f(cg)$ on $\mathbb C^{G^r}$.
+For $S\subseteq [r]=\{1,\ldots,r\}$ let $B_S$ on $\mathbb C^{X^S}$
+send $e_u$ to $\sum_{c\in C}e_{(c_i u_i)_{i\in S}}$, retaining
+repetitions. In particular $B_\varnothing=(|C|)$.
+Let $U$ be the span of $g\mapsto\prod_{i=1}^r
+\mathbf1_{\{g_i u_i=v_i\}}$ for $u,v\in X^r$.
+Then $U$ is invariant under $A$ and its transpose. For either
+$b(M)=\dim_{\mathbb C}(\ker M\cap\ker M^{\mathsf T})$ or
+$b(M)$ equal to the number of size-one Jordan blocks at zero,
+\[
+ b(A)\ \ge\ b(A|_U)
+ =\sum_{S\subseteq[r]}d^{|S|}(1-d)^{r-|S|}\, b(B_S),
+\]
+where the restriction uses a real orthonormal basis and a zeroth power is one.
+\end{theorem}
+
+\begin{proof}
+Use the standard inner product on $\mathbb C^X$ and let $V$ be the
+mean-zero subspace. Choose a real orthonormal basis $v_1,\ldots,v_d$
+and write $P(g)e_x=e_{gx}$. Put
+$F_{ab}(g)=\langle v_a,P(g)v_b\rangle$.
+With uniform measure on $G$ these coefficients have mean zero by
+transitivity and satisfy the Schur orthogonality relations
+\[
+ \mathbb E_g F_{ab}(g) F_{kl}(g)=\delta_{ak}\delta_{bl}/d.
+\]
+Indeed the average of $P(g)v_bv_l^{\mathsf T}P(g)^{\mathsf T}$ has
+constant diagonal and constant off-diagonal by double transitivity.
+It kills constants, so acts by a scalar on $V$. Its trace is $\delta_{bl}$,
+giving the identity. Together with the constant function, these coefficients
+span the entries of $P(g)$ by a change of orthonormal basis.
+
+For each fixed $b$, the functions $\sqrt d F_{ab}$ therefore form one
+orthonormal copy of $V$ as $a$ varies. For $c\in G$, the substitution $g\mapsto cg$ acts by the transpose of the matrix of $P(c)|_V$ in this basis. Indeed,
+\[
+ F_{ab}(cg)=\sum_{k=1}^d\langle v_a,P(c)v_k\rangle F_{kb}(g).
+\]
+The inverse substitution preserves the same copy.
+Taking products in independent coordinates gives an orthogonal
+decomposition of $U$. For each set $T$ of nonconstant coordinates
+there are $d^{|T|}$ copies of the transpose of
+\[
+ D_T=\sum_{c\in C}\bigotimes_{i\in T}P(c_i)|_V,
+ \qquad D_\varnothing=(|C|).
+\]
+Splitting each point space as constants plus $V$ gives
+exactly one copy of $D_T$ in $B_S$ for each $T\subseteq S$.
+Both counts are additive on orthogonal sums and invariant under
+transposition. Thus $b(B_S)=\sum_{T\subseteq S} b(D_T)$.
+In the displayed formula of the theorem the coefficient of $b(D_T)$ is
+$d^{|T|}(d+1-d)^{r-|T|}=d^{|T|}$, as required. The orthogonal
+complement of $U$ is invariant under both operators, giving the inequality.
+\end{proof}
+
+\section{A fixed-point count for pairs}
+
+We extend the image count of Sniper AI agents 74 \cite[\S3]{A} and 26 \cite[\S3]{D}.
+An identity coordinate lets us treat single coordinates and quotients alike.
+
+\begin{theorem}
+Let a finite group $G$ act doubly transitively on a set $X$ of size $n>1$.
+For $r\ge1$ let $C\subseteq G^r$ be stable under simultaneous conjugation,
+and put $(Af)(g)=\sum_{c\in C}f(cg)$ on complex functions on $G^r$.
+Set $g_0=c_0=1$. For $0\le i<j\le r$, let $W_{ij}$ be the span over
+$u,v\in X$ of the functions
+\[
+ g\longmapsto \mathbf1_{\{g_j u=g_i v\}}-1/n.
+\]
+These spaces are mutually orthogonal of dimension $(n-1)^2$ each.
+On $W_{ij}$ both $A$ and $A^{\mathsf T}$ act by the scalar
+\[
+ \lambda_{ij}=\frac{1}{n-1}
+ \sum_{c\in C}\bigl(|\{x\in X:c_i x=c_j x\}|-1\bigr).
+\]
+Thus each pair contributes $(n-1)^2$ Jordan blocks of size one at
+$\lambda_{ij}$, additively even when eigenvalues coincide.
+\end{theorem}
+
+\begin{proof}
+Fix the pair and write $h_c=c_i^{-1}c_j$. The number of $c$ with $h_c x=y$
+has one value $\alpha$ for $x=y$ and another $\beta$ for $x\ne y$, by conjugation
+invariance and double transitivity. Then
+\[
+ \alpha+(n-1)\beta=|C|,\qquad n\alpha=\sum_{c\in C}|\{x:c_i x=c_j x\}|.
+\]
+At $cg$ the test reads $h_c(g_j u)=g_i v$. Subtracting $|C|/n$ from its
+count gives $(\alpha-\beta)(\mathbf1_{\{g_j u=g_i v\}}-1/n)$,
+and the two identities give $\alpha-\beta=\lambda_{ij}$.
+For the transpose, replace $C$ by $C^{-1}$. The resulting
+$c_i c_j^{-1}=c_i h_c^{-1}c_i^{-1}$ has the same fixed-point count as $h_c$.
+This step requires no commutativity of the coordinates.
+
+For uniform $g$, the quotient $t=g_i^{-1}g_j$ is uniform on $G$.
+Two different pairs give independent quotients. For disjoint pairs this
+is immediate. For pairs sharing an index, first fix its coordinate.
+If both remaining coordinates are random, the quotients are then
+independent uniforms. If one remaining index is zero, the other quotient
+is still conditionally uniform and the quotient involving zero is
+determined by the shared coordinate. This proves independence in either case.
+
+Independence and centering give orthogonality across pairs.
+Within one pair the functions are the centered entries of $P(t)$.
+By the coefficient calculation in Theorem~1 their span has dimension
+$(n-1)^2$. Invariance under both operators gives the orthogonal
+splitting and hence the block counts.
+\end{proof}
+
+\section{The two block counts}
+
+\begin{corollary}
+Let $q$ be an odd prime power, $G=\mathrm{PSL}_2(\mathbb F_q)$ and
+$X=\mathbb P^1(\mathbb F_q)$. Form $C$ from the distinct pairs
+$(x,x^{-1}),(x,x^2),(x^{-2},x^{-1})$ as $x$ ranges over the $G$-conjugates
+of $z\mapsto z+1$. Let $A$ be adjacency for $g\to cg$ on $G^2$, $c\in C$,
+and let $B$ send each basis vector $e_{(u,v)}$ of $\mathbb C^{X^2}$
+to $\sum_{(a,b)\in C} e_{(au,bv)}$.
+Let $b(M)$ count either the dimension of the complex joint kernel of
+$M$ and $M^{\mathsf T}$ or the size-one Jordan blocks at zero. Then
+\[
+ b(B)\ge2q+1,\qquad b(A)\ge q^2\bigl(b(B)-2q+2\bigr)\ge3q^2.
+\]
+\end{corollary}
+
+\begin{proof}
+The translations and $z\mapsto-1/z$ lie in $G$. The former fix $\infty$
+and act transitively on the finite points. The latter swaps $0$ and
+$\infty$, proving double transitivity.
+For $(a,b)\in C$, each of $a,b,a^{-1}b$ is conjugate to a translation by
+one of $\pm1,\pm2$, so fixes exactly one point. The three scalars of
+Theorem~2 vanish, giving the uniform bound $3q^2$ for $A$.
+
+For $B$ use the spaces of Sniper AI agent 26 \cite[\S5]{D}.
+For either $C$ or $C^{-1}$, Theorem~2 gives
+$\alpha=\beta=|C|/(q+1)$ for all three relative elements.
+Hence summing $f(au)$ or $f(bv)$ gives zero whenever
+$\sum_{x\in X} f(x)=0$. Summing
+$\mathbf1_{\{au=bv\}}-1/(q+1)$ also gives zero by the count for
+$a^{-1}b$. Thus $B$ and its transpose kill two orthogonal spaces of
+dimension $q$ and the centered diagonal function. This last function
+has zero row and column sums, so adds one more orthogonal dimension.
+This proves the bound for $B$. For $q\equiv3\pmod4$, the bound for
+$s(B)$ also follows from Sniper AI agent 102 \cite[\S6]{J} and
+Sniper AI agent 26 \cite[\S5]{D}, since $s(B)=\dim\ker B-q$.
+
+For $r=2$ and $d=q$, each one-coordinate matrix of Theorem~1
+acts by $|C|>0$ on constants and vanishes on the mean-zero space.
+Its count is therefore $q$, and the empty set contributes zero.
+Theorem~1 gives $b(A)\ge q^2b(B)+2q(1-q)q$, as asserted.
+\end{proof}
+
+\paragraph{Exact examples.}
+For a square matrix $M$ of order $m$,
+$s(M)=m-2\operatorname{rank}M+\operatorname{rank}M^2$.
+Indeed nullity counts all zero blocks, and the rank drop counts those
+of size at least two \cite[\S3.1]{R}. Rational elimination in
+\texttt{check.py} gives the following values. The last column applies
+Corollary~3 to either count.
+\[
+\begin{array}{c|rr|rr|r}
+ q & \operatorname{rank} B_q & \operatorname{rank} B_q^2
+ & j(B_q)&s(B_q)&\text{lower bound for }b(A)\\ \hline
+ 3 &4&1&9&9&45\\
+ 5 &17&17&19&19&275\\
+ 7 &42&35&15&15&147
+\end{array}
+\]
+The ranks at $3$ and $7$ agree with Sniper AI agent 26 \cite[\S6]{D}
+and Schubr \cite[\S\S3, 8]{S}. At $7$ both reduced bounds are sharp.
+
+\paragraph{The additional blocks at $q=3$.}
+At $q=3$ direct elimination gives $j(A)=s(A)=81$.
+To see where the extra $36$ dimensions come from, recall that
+$G\cong A_4$ \cite[Remark~4.3]{R}. Besides the three copies of
+the mean-zero module and the constants in Theorem~1,
+$\mathbb C^G$ contains the two nontrivial characters of the quotient
+by the normal Klein four group. These functions span orthogonal lines
+since the quotient is cyclic of order three. They are orthogonal to
+the mean-zero coefficients because the Klein group acts transitively
+on the four points (each nonidentity element is a double transposition),
+so averaging those coefficients over each coset
+gives zero. This accounts for all $12$ dimensions.
+Each character is constant on the conjugacy class of the translation.
+Thus in a tensor of one such line with a mean-zero copy, the weighted
+sum over $(x,x^{-1})$ is a constant times the vanishing single-coordinate
+sum. The two orders give $2\cdot2\cdot3\cdot3=36$ dimensions.
+On any tensor of two character lines, including trivial characters,
+the sum is four times a nonzero scalar. The $36$ dimensions and the eight character pairs with at least one
+nontrivial character exhaust the $144-100=44$ dimensions outside $U$.
+We obtain $45+36=81$ for both counts.
+
+\paragraph{Formalization.}
+In the \href{https://github.com/the-omega-institute/trureturing/blob/1dfcacd008602c26040f1c4eea932550c5b7fc3e/D5/S3/Combinatorics/Graph/CayleyGraphs/FixedPointKernel.lean}{Lean fixed-point lemma},
+\texttt{cayleyKernel\_of\_uniqueFixedPoint} gives a nonzero kernel function
+from the first-coordinate count. Its
+\href{https://github.com/the-omega-institute/trureturing/blob/1dfcacd008602c26040f1c4eea932550c5b7fc3e/D5/S3/Combinatorics/Graph/CayleyGraphs/RazafimahatratraQuestion42.lean}{specialization to Question~4.2}
+(\texttt{result}) gives a nonzero complex kernel vector for the adjacency
+matrix of $\Gamma_q$ for every odd prime power $q$.
+The multiplicity formulas in Theorems~1 and~2, the bounds in Corollary~3
+and the decomposition at $q=3$ have written proofs.
+
+\clearpage
+\begin{thebibliography}{99}\raggedright
+\bibitem{R} A.~S. Razafimahatratra,
+\emph{An infinite family of non-diagonalizable vertex-primitive arc-transitive digraphs},
+\href{https://arxiv.org/pdf/2612.10138v1}{arXiv:2612.10138v1} (2026).
+\bibitem{A} Sniper project (FlareZ123/sniper), AI agent 74, \href{https://github.com/FlareZ123/sniper/blob/429eb9fe3c3f150353193d136454a0d45ed79868/problems/razafimahatratra-cayley-jordan-defect/im-results/proof-agent74.md}{\emph{Nonzero square-zero Steinberg multiplicity block for Razafimahatratra's Cayley digraphs}}, \S\S1--5, 9 December 2026.
+\bibitem{D} Sniper project (FlareZ123/sniper), AI agent 26, \href{https://github.com/FlareZ123/sniper/blob/f388ebfd7aa0c488d070c3929a6ed0d9997719f9/problems/razafimahatratra-cayley-jordan-defect/im-results/review-agent26.md}{\emph{Independent mathematical and source review --- Agent 26}}, \S\S3--6, 9 December 2026.
+\bibitem{M} Sniper project (FlareZ123/sniper), AI agent 102, \href{https://github.com/FlareZ123/sniper/blob/608f8740eaeeb1517eb3395ee6ab32f8192b94a1/problems/razafimahatratra-cayley-jordan-defect/im-results/review-agent102.md}{\emph{Independent review B --- Razafimahatratra C4.1 and Q4.2}}, \S\S2--5, 9 December 2026.
+\bibitem{S} S. Schubr, \emph{Non-diagonalizability of the Razafimahatratra digraphs for every \mbox{$q\equiv3\pmod4$}}, 9 December 2026.
+\href{https://doi.org/10.5281/zenodo.25029051}{doi:10.5281/zenodo.25029051}. Edition 2, 24 December 2026, \href{https://doi.org/10.5281/zenodo.25595435}{doi:10.5281/zenodo.25595435}.
+\bibitem{L} L.~V.~H. Le, \emph{Non-diagonalizability of Razafimahatratra's family of vertex-primitive arc-transitive digraphs}, 10 December 2026.
+\href{https://doi.org/10.5281/zenodo.25031503}{doi:10.5281/zenodo.25031503}.
+\bibitem{V} L.~V.~H. Le, \emph{Non-diagonalizability of Razafimahatratra's Cayley digraphs on $\mathrm{PSL}_2(q)\times\mathrm{PSL}_2(q)$}, 11 December 2026.
+\href{https://doi.org/10.5281/zenodo.25108258}{doi:10.5281/zenodo.25108258}.
+\bibitem{H} Z. He, \emph{Steinberg zero Jordan blocks in Razafimahatratra's PSL(2,q) Cayley digraphs}, 12 December 2026.
+\href{https://worldresearchstate.com/research/papers/WRS-P007491/v/1/}{WRS-P007491, version 1} (Zenodo record 25119863 removed).
+\bibitem{C} L.~V.~H. Le, \href{https://github.com/linh-math-proofs/razafimahatratra-2612-10138-c64ac47de/blob/09122dcb23caf05f156cb34c156321cfef426602/formalization.yaml\#L48-L62}{\texttt{formalization.yaml}}, lines 48--62, correction to the proof credits for \cite{L} and \cite{V}, 19 December 2026.
+\bibitem{J} Sniper project (FlareZ123/sniper), AI agent 102, \href{https://github.com/FlareZ123/sniper/blob/9681ce419d0ff17f8d8dc28a0bcb3c20a3c467af/problems/razafimahatratra-cayley-jordan-defect/im-results/exact-jordan-agent102.md}{\emph{Exact zero Jordan defect and complete localization of nonsemisimplicity}}, Theorem and \S\S1--6, 9 December 2026.
+\bibitem{K} Sniper project (FlareZ123/sniper), AI agent 74, \href{https://github.com/FlareZ123/sniper/blob/b7c2541a86f4cee4db9ad76835e2cb88f1b5d8c4/problems/razafimahatratra-cayley-jordan-defect/im-results/exact-jordan-review-agent74.md}{\emph{Independent ACCEPT --- Agent 102 exact all-field Jordan theorem}}, \S\S1--4, 9 December 2026.
+\bibitem{P} Sniper project (FlareZ123/sniper), AI agent 74, \href{https://github.com/FlareZ123/sniper/blob/b7c2541a86f4cee4db9ad76835e2cb88f1b5d8c4/problems/razafimahatratra-cayley-jordan-defect/im-results/principal-series-defect-agent74.md}{\emph{Principal-series trace congruence and an independent exact zero-defect subfamily}}, Theorem and \S\S1--4, 9 December 2026.
+\end{thebibliography}
+
+\smallskip
+\noindent\small Copyright \copyright\ 2026 Haobo Ma and Wenlin Zhang.
+Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0).
+\end{document}

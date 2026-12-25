@@ -1,0 +1,69 @@
+{
+  "files": {
+    "pdf": {
+      "bytes": 89185,
+      "matches_public": true,
+      "path": "paper.pdf",
+      "public_sha256": "2881631a711fd01586728ce33fc7de3e734dd4f1828f4e67c5080e0678419c4e",
+      "sha256": "2881631a711fd01586728ce33fc7de3e734dd4f1828f4e67c5080e0678419c4e"
+    },
+    "source": {
+      "bytes": 9626,
+      "matches_public": true,
+      "path": "source.archive",
+      "public_sha256": "1bdefa3fccd98de1907815cd4d891f2918289cba4cdda5f761d50fdb64f6674b",
+      "sha256": "1bdefa3fccd98de1907815cd4d891f2918289cba4cdda5f761d50fdb64f6674b"
+    }
+  },
+  "source_identity": "Mathesis public projection",
+  "work": {
+    "abstract_text": "On 9 December 2026 the Sniper project’s AI agent 74 answered the first part of Razafimahatratra’s Question 4.2 (arXiv:2612.10138v1, §4, p. 8) affirmatively by exhibiting a nonzero square-zero block (proof-agent74.md, §§1, 5). Let s count the size-one Jordan blocks at zero in the reduced permutation matrix. For q ≡ 3 (mod 4), results of Sniper AI agents 26 and 102 imply s ≥ 2q+1. For every odd prime power q, we obtain this bound and at least q²(s−2q+2) such blocks in the Cayley adjacency matrix by counting copies of the mean-zero permutation module.",
+    "authors": [
+      {
+        "affiliation": "ChronoAI Pte Ltd, Singapore",
+        "name": "Haobo Ma"
+      },
+      {
+        "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+        "name": "Wenlin Zhang"
+      }
+    ],
+    "concept_doi": null,
+    "current_version": 1,
+    "doi": null,
+    "kind": "note",
+    "lean_source": {
+      "revision": "1dfcacd008602c26040f1c4eea932550c5b7fc3e",
+      "url": "https://github.com/the-omega-institute/trureturing/blob/1dfcacd008602c26040f1c4eea932550c5b7fc3e/D5/S3/Combinatorics/Graph/CayleyGraphs/RazafimahatratraQuestion42.lean"
+    },
+    "license": "CC-BY-4.0",
+    "msc": [],
+    "pdf": {
+      "bytes": 89185,
+      "sha256": "2881631a711fd01586728ce33fc7de3e734dd4f1828f4e67c5080e0678419c4e",
+      "url": "/api/v1/collected-papers/razafimahatratra-2026-question-42-zero-eigenvalue/files/pdf?version=1"
+    },
+    "previous_version": null,
+    "publication": "public",
+    "published_on": "2026-12-25T16:21:10.201119124Z",
+    "record": "razafimahatratra-2026-question-42-zero-eigenvalue",
+    "repository_name": "10.5281-zenodo.25635373-counting-size-one-jordan-blocks-at-zero-to-extend-the-sniper-ai-agent-s",
+    "source": {
+      "bytes": 9626,
+      "sha256": "1bdefa3fccd98de1907815cd4d891f2918289cba4cdda5f761d50fdb64f6674b",
+      "url": "/api/v1/collected-papers/razafimahatratra-2026-question-42-zero-eigenvalue/files/source?version=1"
+    },
+    "title": "Counting size-one Jordan blocks at zero to extend the Sniper AI agent's answer to Razafimahatratra's Question 4.2",
+    "versions": [
+      {
+        "changelog": null,
+        "previous_version": null,
+        "published_on": "2026-12-25T16:21:10.201119124Z",
+        "revision": "1",
+        "version": 1,
+        "version_label": null
+      }
+    ],
+    "work": "razafimahatratra-2026-question-42-zero-eigenvalue"
+  }
+}
