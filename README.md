@@ -5,13 +5,15 @@
 On 9 December 2026 the Sniper project’s AI agent 74 answered the first part of Razafimahatratra’s Question 4.2 (arXiv:2612.10138v1, §4, p. 8) affirmatively by exhibiting a nonzero square-zero block (proof-agent74.md, §§1, 5). Let s count the size-one Jordan blocks at zero in the reduced permutation matrix. For q ≡ 3 (mod 4), results of Sniper AI agents 26 and 102 imply s ≥ 2q+1. For every odd prime power q, we obtain this bound and at least q²(s−2q+2) such blocks in the Cayley adjacency matrix by counting copies of the mean-zero permutation module.
 
 - PDF: [frozen public file](paper.pdf)
+- DOI: [https://doi.org/10.5281/zenodo.25635374](https://doi.org/10.5281/zenodo.25635374)
+- Concept DOI: [https://doi.org/10.5281/zenodo.25635373](https://doi.org/10.5281/zenodo.25635373)
 - License: CC-BY-4.0
 - Version: 1
 - Mathesis record: [razafimahatratra-2026-question-42-zero-eigenvalue](https://mathesis-omega-research.apps.chrono-ai.fun/papers/razafimahatratra-2026-question-42-zero-eigenvalue?version=1)
 
 ## How to cite
 
-Haobo Ma, Wenlin Zhang (2026). Counting size-one Jordan blocks at zero to extend the Sniper AI agent's answer to Razafimahatratra's Question 4.2. Mathesis, version 1. https://mathesis-omega-research.apps.chrono-ai.fun/papers/razafimahatratra-2026-question-42-zero-eigenvalue?version=1
+Haobo Ma, Wenlin Zhang (2026). Counting size-one Jordan blocks at zero to extend the Sniper AI agent's answer to Razafimahatratra's Question 4.2. Mathesis, version 1. https://doi.org/10.5281/zenodo.25635374
 
 ## Statement progress
 
